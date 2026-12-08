@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SeletorAtleta from '../components/SeletorAtleta.astro';
+---
+<Base titulo="Relatório completo" descricao="Relatório completo de desempenho do atleta com gráficos de jogos, treinos e avaliação física." breadcrumb="Relatório completo">
+  <PageHead titulo="Relatório completo" lead="Desempenho em jogos, treinos e avaliação física, pronto para imprimir." />
+  <section class="sec">
+    <div class="wrap">
+      <SeletorAtleta />
+      <section class="bloco only-out">
+        <h2>Entre para ver o relatório</h2>
+        <p>O relatório é privado. Entre com a conta vinculada ao atleta.</p>
+        <p><a class="btn" href="/login/?next=/relatorio/">Entrar</a></p>
+      </section>
+      <div class="only-in">
+        <div id="relatorio" aria-live="polite"></div>
+        <p class="no-print"><button class="btn" id="btn-imprimir" type="button">Imprimir ou salvar em PDF</button></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { iniciarRelatorio } from '../scripts/relatorio';
+  iniciarRelatorio(document.getElementById('relatorio')!);
+</script>

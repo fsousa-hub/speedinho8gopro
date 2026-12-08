@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base titulo="Cadastro" descricao="Crie sua conta para cadastrar atletas e acompanhar jogos, treinos e evolução física." noindex>
+  <PageHead titulo="Criar conta" lead="Depois de entrar, você cadastra um ou mais atletas e acompanha cada um separadamente." />
+  <section class="sec">
+    <div class="wrap" style="max-width:560px">
+      <form class="bloco" id="form-cadastro">
+        <div class="grade">
+          <label class="campo cheio">Nome completo<span class="obrig" aria-hidden="true"> *</span><input type="text" name="nome" autocomplete="name" required /></label>
+          <label class="campo cheio">E-mail<span class="obrig" aria-hidden="true"> *</span><input type="email" name="email" autocomplete="email" required /></label>
+          <label class="campo">Senha (mínimo 8 caracteres)<input type="password" name="senha" minlength="8" autocomplete="new-password" required /></label>
+          <label class="campo">Confirmar senha<input type="password" name="senha2" minlength="8" autocomplete="new-password" required /></label>
+          <label class="campo-check cheio"><input type="checkbox" required /> Sou o responsável legal pelos atletas que cadastrar (ou treinador autorizado) e concordo com o tratamento dos dados para fins de acompanhamento esportivo.</label>
+        </div>
+        <div class="acoes"><button class="btn" type="submit">Criar conta</button></div>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p>Já tem conta? <a class="link-forte" href="/login/">Entrar</a></p>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  import { iniciarCadastro } from '../scripts/acesso';
+  iniciarCadastro();
+</script>

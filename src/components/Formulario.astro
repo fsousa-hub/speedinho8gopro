@@ -1,0 +1,36 @@
+---
+import { site } from '../config';
+export interface CampoForm { name: string; label: string; type?: string; required?: boolean; options?: string[]; full?: boolean; placeholder?: string; }
+interface Props { assunto: string; campos: CampoForm[]; botao?: string; nota?: string; }
+const { assunto, campos, botao = 'Enviar mensagem', nota } = Astro.props;
+const action = `https://formspree.io/f/${site.formspreeId}`;
+---
+<form class="bloco" action={action} method="POST" data-formspree>
+  <input type="hidden" name="_subject" value={`[${site.nome}] ${assunto}`} />
+  <input type="hidden" name="origem" value={Astro.url.pathname} />
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="isca" aria-hidden="true" />
+  <div class="grade">
+    {campos.map((c) => (
+      <label class:list={['campo', c.full && 'cheio']}>
+        {c.label}{c.required && <span class="obrig" aria-hidden="true"> *</span>}
+        {c.type === 'textarea' ? (
+          <textarea name={c.name} rows="5" required={c.required} placeholder={c.placeholder}></textarea>
+        ) : c.options ? (
+          <select name={c.name} required={c.required}>
+            <option value="">Selecione</option>
+            {c.options.map((o) => <option>{o}</option>)}
+          </select>
+        ) : (
+          <input type={c.type ?? 'text'} name={c.name} required={c.required} placeholder={c.placeholder} />
+        )}
+      </label>
+    ))}
+  </div>
+  <div class="acoes"><button class="btn" type="submit">{botao}</button></div>
+  {nota && <p class="pequeno">{nota}</p>}
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+<script>
+  import { iniciarFormularios } from '../scripts/forms';
+  iniciarFormularios();
+</script>

@@ -1,0 +1,64 @@
+---
+export const prerender = false; // renderizada no servidor: SEO e schema reais para cada atleta
+
+import Base from '../../layouts/Base.astro';
+import { atletaPorSlug } from '../../lib/publico';
+import { site } from '../../config';
+
+const { slug } = Astro.params;
+const a = slug ? await atletaPorSlug(slug) : null;
+if (!a) Astro.response.status = 404;
+else Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+
+const base = Astro.site ?? new URL('https://seu-dominio.com.br');
+const caminho = `/atleta/${slug}/`;
+const desc = a ? `${a.name}, atleta ${a.category}${a.position ? ', ' + a.position : ''} da ${site.nome}, ${site.clube}.` : site.descricao;
+const extra = a
+  ? [{
+      '@type': 'Person', '@id': new URL(caminho, base).href + '#atleta', name: a.name,
+      jobTitle: `Atleta de futebol, ${a.category}`, description: a.bio || desc,
+      image: a.photo_url ?? new URL('/atleta.svg', base).href,
+      memberOf: { '@type': 'SportsOrganization', name: site.nome },
+    }]
+  : [];
+---
+<Base
+  titulo={a ? `${a.name}, ${a.category}` : 'Atleta não encontrado'}
+  descricao={desc}
+  imagem={a?.photo_url ?? undefined}
+  noindex={!a}
+  tipo="ProfilePage"
+  breadcrumb={a?.name ?? 'Atleta'}
+  canonicalPath={caminho}
+  schemaExtra={extra}
+>
+  <section class="sec">
+    <div class="wrap">
+      {a ? (
+        <div class="perfil-pub">
+          <img src={a.photo_url || '/atleta.svg'} alt={`Foto de ${a.name}`} width="300" height="400" />
+          <div>
+            <h1>{a.name}</h1>
+            <dl class="ficha">
+              <dt>Categoria</dt><dd>{a.category}</dd>
+              <dt>Posição</dt><dd>{a.position || '–'}</dd>
+              {a.birth_year && (<><dt>Ano de nascimento</dt><dd>{a.birth_year}</dd></>)}
+            </dl>
+            {a.bio && <p>{a.bio}</p>}
+            <p>
+              <a class="btn" href="/convites/">Enviar convite</a>
+              <a class="btn btn-claro" href="/patrocinio/">Apoiar o atleta</a>
+            </p>
+            <p><a class="link-forte" href="/atletas/">Ver todos os atletas</a></p>
+          </div>
+        </div>
+      ) : (
+        <div class="obrigado">
+          <h1>Atleta não encontrado</h1>
+          <p>O perfil não existe ou não está público.</p>
+          <p><a class="btn" href="/atletas/">Ver todos os atletas</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

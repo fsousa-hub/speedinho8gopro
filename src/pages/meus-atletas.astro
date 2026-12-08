@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import AtletasPainel from '../components/AtletasPainel.astro';
+---
+<Base titulo="Meus atletas" descricao="Cadastre e gerencie seus atletas." noindex>
+  <PageHead titulo="Meus atletas" lead="Cada atleta tem perfil, categoria e acompanhamento próprios." />
+  <section class="sec">
+    <div class="wrap">
+      <section class="bloco only-out">
+        <h2>Entre para cadastrar atletas</h2>
+        <p><a class="btn" href="/login/?next=/meus-atletas/">Entrar</a> <a class="btn btn-claro" href="/cadastro/">Criar conta</a></p>
+      </section>
+      <div class="only-in"><AtletasPainel modo="meu" /></div>
+    </div>
+  </section>
+</Base>

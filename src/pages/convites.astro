@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Formulario from '../components/Formulario.astro';
+import Agenda from '../components/Agenda.astro';
+---
+<Base titulo="Convites para jogos e treinos" descricao="Clubes, organizadores e olheiros: convide atletas da Meninos da Vila Academy para jogos, treinos e avaliações." breadcrumb="Convites">
+  <PageHead titulo="Convites para jogos e treinos" lead="Clubes, organizadores de torneios e profissionais de base: convide nossos atletas." />
+  <section class="sec">
+    <div class="wrap dividido">
+      <div>
+        <h2>Enviar convite</h2>
+        <p>Informe o tipo de convite, a data sugerida e o local. Retornamos para combinar os detalhes com os responsáveis.</p>
+        <Formulario assunto="Convite para jogo ou treino" botao="Enviar convite" campos={[
+          { name: 'nome', label: 'Seu nome', required: true },
+          { name: 'organizacao', label: 'Clube ou organização' },
+          { name: 'email', label: 'E-mail', type: 'email', required: true },
+          { name: 'telefone', label: 'Telefone ou WhatsApp', type: 'tel' },
+          { name: 'tipo_convite', label: 'Tipo de convite', options: ['Jogo amistoso', 'Treino ou avaliação', 'Torneio ou festival', 'Participação especial'], required: true },
+          { name: 'categoria', label: 'Categoria', placeholder: 'Ex.: Sub-13' },
+          { name: 'data_sugerida', label: 'Data sugerida', type: 'date' },
+          { name: 'local', label: 'Local' },
+          { name: 'mensagem', label: 'Detalhes', type: 'textarea', full: true },
+        ]} />
+      </div>
+      <div>
+        <h2>Próximos compromissos</h2>
+        <Agenda compacto limit="5" kinds="jogo,treino,participacao" />
+        <a class="link-forte" href="/#calendario">Ver calendário completo</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SeletorAtleta from '../components/SeletorAtleta.astro';
+import CrudPanel from '../components/CrudPanel.astro';
+import Agenda from '../components/Agenda.astro';
+---
+<Base titulo="Acompanhamento físico" descricao="Avaliações físicas dos atletas: velocidade, resistência, agilidade, força e flexibilidade." breadcrumb="Acompanhamento físico">
+  <PageHead titulo="Acompanhamento físico" lead="Velocidade, resistência, agilidade, força e flexibilidade ao longo do tempo." />
+  <section class="sec">
+    <div class="wrap">
+      <SeletorAtleta />
+      <CrudPanel chave="fisico" login />
+    </div>
+  </section>
+  <section class="sec cinza">
+    <div class="wrap">
+      <h2>Próximos treinos e avaliações</h2>
+      <Agenda kinds="treino" limit="6" categorias />
+    </div>
+  </section>
+</Base>

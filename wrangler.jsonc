@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers (plano gratuito): site estático + rotas dinâmicas dos perfis públicos
+  "name": "speedinho8gopro",
+  "main": "./dist/_worker.js/index.js",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  "observability": { "enabled": true }
+}

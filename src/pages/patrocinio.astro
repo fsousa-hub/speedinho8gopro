@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Formulario from '../components/Formulario.astro';
+---
+<Base titulo="Patrocínio e apoio" descricao="Patrocine ou apoie atletas de base da Meninos da Vila Academy: material esportivo, deslocamentos, nutrição e formação." breadcrumb="Patrocínio e apoio">
+  <PageHead titulo="Patrocínio e apoio" lead="Ajude jovens atletas a treinar, competir e evoluir com estrutura." />
+  <section class="sec">
+    <div class="wrap">
+      <h2>Para onde vai o apoio</h2>
+      <div class="blocos">
+        <div class="bloco"><h3>Material esportivo</h3><p>Uniformes, chuteiras, bolas e equipamentos de treino.</p></div>
+        <div class="bloco"><h3>Deslocamentos e inscrições</h3><p>Viagens para jogos, taxas de campeonatos e festivais.</p></div>
+        <div class="bloco"><h3>Saúde e preparação</h3><p>Nutrição, avaliações físicas e acompanhamento de evolução.</p></div>
+        <div class="bloco"><h3>Formação</h3><p>Bolsas, cursos e atividades de desenvolvimento dos atletas.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec cinza">
+    <div class="wrap">
+      <h2>Formas de participar</h2>
+      <p>Os formatos abaixo são pontos de partida. Conversamos para adaptar à sua empresa ou família.</p>
+      <div class="cotas">
+        <div class="cota"><h3>Apoio</h3><p>Para pessoas e pequenos negócios.</p><ul><li>Agradecimento no site e nas redes</li><li>Contribuição pontual ou mensal</li></ul></div>
+        <div class="cota"><h3>Parceria</h3><p>Para empresas que querem presença local.</p><ul><li>Logo na página de parceiros</li><li>Divulgação em publicações e eventos</li><li>Convite para jogos e ações</li></ul></div>
+        <div class="cota"><h3>Patrocínio de atleta</h3><p>Apoio direcionado a um atleta ou categoria.</p><ul><li>Marca em uniforme ou material de treino</li><li>Relatório de evolução, com autorização do responsável</li><li>Ações de imagem combinadas</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap dividido">
+      <div>
+        <h2>Quero apoiar</h2>
+        <Formulario assunto="Patrocínio e apoio" botao="Enviar proposta" nota="Respondemos pelo e-mail informado." campos={[
+          { name: 'nome', label: 'Nome', required: true },
+          { name: 'empresa', label: 'Empresa (se houver)' },
+          { name: 'email', label: 'E-mail', type: 'email', required: true },
+          { name: 'telefone', label: 'Telefone ou WhatsApp', type: 'tel' },
+          { name: 'tipo_apoio', label: 'Tipo de apoio', options: ['Financeiro', 'Material esportivo', 'Serviços', 'Outro'], required: true },
+          { name: 'mensagem', label: 'Mensagem', type: 'textarea', full: true, required: true },
+        ]} />
+      </div>
+      <div class="bloco"><h3>Transparência</h3><p>Dados de desempenho de menores só são compartilhados com autorização do responsável. Prestamos contas do uso do apoio recebido.</p></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Agenda from '../components/Agenda.astro';
+---
+<Base titulo="Ações e eventos" descricao="Ações sociais, festivais, eventos e participações especiais da Meninos da Vila Academy, Santos FC." breadcrumb="Ações e eventos">
+  <PageHead titulo="Ações e eventos" lead="Festivais, ações sociais e participações especiais dos nossos atletas." />
+  <section class="sec">
+    <div class="wrap">
+      <h2>Próximos</h2>
+      <Agenda kinds="evento,acao,participacao" filtros categorias schema />
+    </div>
+  </section>
+  <section class="sec cinza">
+    <div class="wrap">
+      <h2>Já realizados</h2>
+      <Agenda kinds="evento,acao,participacao" passados limit="12" />
+    </div>
+  </section>
+</Base>

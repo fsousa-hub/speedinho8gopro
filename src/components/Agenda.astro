@@ -1,0 +1,30 @@
+---
+interface Props { kinds?: string; limit?: string; passados?: boolean; compacto?: boolean; schema?: boolean; filtros?: boolean; categorias?: boolean; }
+const { kinds = '', limit = '', passados = false, compacto = false, schema = false, filtros = false, categorias = false } = Astro.props;
+const todos: [string, string][] = [['', 'Todos'], ['jogo', 'Jogos'], ['treino', 'Treinos'], ['participacao', 'Participações especiais'], ['evento', 'Eventos'], ['acao', 'Ações sociais']];
+const permitidos = kinds ? kinds.split(',') : null;
+const chips = todos.filter(([v]) => v === '' || !permitidos || permitidos.includes(v));
+---
+<div class="agenda-box">
+  {(filtros || categorias) && (
+    <div class="agenda-filtros">
+      {filtros && (
+        <div class="chips" role="group" aria-label="Filtrar por tipo">
+          {chips.map(([v, l]) => <button type="button" class="chip" data-filtro={v} aria-pressed={v === '' ? 'true' : 'false'}>{l}</button>)}
+        </div>
+      )}
+      {categorias && (
+        <label class="campo-inline">Categoria
+          <select data-cat data-fonte="categorias" data-vazio="Todas"></select>
+        </label>
+      )}
+    </div>
+  )}
+  <div data-agenda data-kinds={kinds} data-limit={limit} data-passados={String(passados)} data-compacto={String(compacto)} data-schema={String(schema)} aria-live="polite">
+    <p class="vazio">Carregando agenda…</p>
+  </div>
+</div>
+<script>
+  import { iniciarAgenda } from '../scripts/agenda';
+  document.querySelectorAll<HTMLElement>('[data-agenda]').forEach(iniciarAgenda);
+</script>

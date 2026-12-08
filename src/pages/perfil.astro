@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SeletorAtleta from '../components/SeletorAtleta.astro';
+---
+<Base titulo="Minha conta" descricao="Dados da conta, foto de perfil, senha e backup." noindex>
+  <PageHead titulo="Minha conta" lead="Foto de perfil, dados de acesso e backup dos registros." />
+  <section class="sec">
+    <div class="wrap">
+      <section class="bloco only-out">
+        <h2>Entre para ver sua conta</h2>
+        <p><a class="btn" href="/login/?next=/perfil/">Entrar</a></p>
+      </section>
+      <div class="only-in">
+        <form class="bloco" id="form-perfil">
+          <h2>Perfil</h2>
+          <div class="form-atleta">
+            <div class="foto-box">
+              <img id="avatar-img" src="/atleta.svg" alt="Sua foto de perfil" width="120" height="160" />
+              <label class="btn btn-mini btn-claro">Alterar foto<input type="file" id="avatar-file" accept="image/*" hidden /></label>
+            </div>
+            <div class="grade">
+              <label class="campo cheio">Nome completo<input type="text" id="full_name" autocomplete="name" /></label>
+              <p class="cheio" style="margin:0"><strong>E-mail:</strong> <span id="email-conta"></span><br /><strong>Papel:</strong> <span id="papel">Responsável</span></p>
+            </div>
+          </div>
+          <div class="acoes"><button class="btn" type="submit">Salvar dados</button></div>
+          <p class="status" id="st-perfil" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="bloco" id="form-senha">
+          <h2>Alterar senha</h2>
+          <label class="campo" style="max-width:320px">Nova senha (mínimo 8 caracteres)<input type="password" id="senha-nova" minlength="8" autocomplete="new-password" required /></label>
+          <div class="acoes" style="margin-top:14px"><button class="btn" type="submit">Alterar senha</button></div>
+          <p class="status" id="st-senha" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="bloco">
+          <h2>Backup dos dados do atleta</h2>
+          <SeletorAtleta />
+          <p>Exporte os registros do atleta selecionado ou importe o arquivo de backup gerado pela versão antiga do sistema (arquivo .json).</p>
+          <div class="acoes">
+            <button class="btn" type="button" id="btn-exportar">Exportar backup</button>
+            <label class="btn btn-claro">Importar backup antigo<input type="file" id="importar-arquivo" accept=".json" hidden /></label>
+          </div>
+          <p class="status" id="st-backup" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { iniciarPerfil } from '../scripts/perfil';
+  iniciarPerfil();
+</script>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+const d = site.destaque;
+---
+<Base titulo="Mensagem enviada" descricao="Recebemos sua mensagem. Obrigado pelo contato." noindex>
+  <section class="sec obrigado">
+    <div class="wrap">
+      <img src={d.foto} alt={`Foto de ${d.nome}`} width="150" height="200" />
+      <h1>Obrigado!</h1>
+      <p class="lead" style="color:var(--texto)">Recebemos sua mensagem e vamos responder em breve pelo e-mail informado.</p>
+      <p><strong>{d.nome}</strong>, {d.categoria}, {d.posicao}.<br />{d.bio}</p>
+      <p><a class="btn" href="/">Voltar ao início</a> <a class="btn btn-claro" href="/#calendario">Ver calendário</a></p>
+    </div>
+  </section>
+</Base>

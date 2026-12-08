@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Formulario from '../components/Formulario.astro';
+import { site } from '../config';
+---
+<Base titulo="Contato" descricao={`Fale com a ${site.nome}: dúvidas, matrículas, parcerias e imprensa.`} tipo="ContactPage" breadcrumb="Contato">
+  <PageHead titulo="Contato" lead="Dúvidas, parcerias, imprensa ou cadastro de atletas: escreva para nós." />
+  <section class="sec">
+    <div class="wrap dividido">
+      <Formulario assunto="Contato pelo site" campos={[
+        { name: 'nome', label: 'Nome', required: true },
+        { name: 'email', label: 'E-mail', type: 'email', required: true },
+        { name: 'telefone', label: 'Telefone ou WhatsApp', type: 'tel' },
+        { name: 'assunto', label: 'Assunto', options: ['Dúvida', 'Cadastro de atleta', 'Patrocínio', 'Imprensa', 'Convite', 'Outro'], required: true },
+        { name: 'mensagem', label: 'Mensagem', type: 'textarea', full: true, required: true },
+      ]} />
+      <div class="bloco">
+        <h2>Outros canais</h2>
+        <dl class="ficha">
+          <dt>E-mail</dt><dd><a href={`mailto:${site.contato.email}`}>{site.contato.email}</a></dd>
+          <dt>WhatsApp</dt><dd><a href={`https://wa.me/${site.contato.whatsapp}`}>{site.contato.whatsappLabel}</a></dd>
+          <dt>Instagram</dt><dd><a href={site.contato.instagram} target="_blank" rel="noopener">Perfil da academia</a></dd>
+          <dt>Cidade</dt><dd>{site.contato.cidade}</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

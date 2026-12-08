@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import AdminGate from '../../components/AdminGate.astro';
+import CrudPanel from '../../components/CrudPanel.astro';
+---
+<Base titulo="Admin: Categorias" admin>
+  <PageHead titulo="Categorias" lead="Cadastre categorias como Sub-13, Sub-14 e Sub-15. Elas aparecem nos formulários de atletas e nos filtros da agenda." />
+  <AdminGate><section class="sec"><div class="wrap"><CrudPanel chave="categorias" /></div></section></AdminGate>
+</Base>

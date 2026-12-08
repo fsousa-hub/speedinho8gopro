@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import AdminGate from '../../components/AdminGate.astro';
+---
+<Base titulo="Painel administrativo" admin>
+  <PageHead titulo="Painel administrativo" lead="Visão geral da plataforma." />
+  <AdminGate>
+    <section class="sec">
+      <div class="wrap">
+        <div id="dash" aria-live="polite"><p class="vazio">Carregando indicadores…</p></div>
+        <h2 style="margin-top:32px">Atalhos</h2>
+        <div class="blocos">
+          <a class="bloco" href="/admin/atletas/" style="text-decoration:none"><h3>Atletas</h3><p>Cadastrar, editar, vincular responsáveis e treinadores.</p></a>
+          <a class="bloco" href="/admin/usuarios/" style="text-decoration:none"><h3>Usuários</h3><p>Definir papéis: responsável, treinador ou administrador.</p></a>
+          <a class="bloco" href="/admin/categorias/" style="text-decoration:none"><h3>Categorias</h3><p>Sub-7 a Sub-20 e novas categorias.</p></a>
+          <a class="bloco" href="/admin/eventos/" style="text-decoration:none"><h3>Agenda</h3><p>Jogos, treinos, eventos e participações especiais.</p></a>
+          <a class="bloco" href="/admin/conteudo/" style="text-decoration:none"><h3>Conteúdo</h3><p>Notícias de imprensa e publicações.</p></a>
+        </div>
+      </div>
+    </section>
+  </AdminGate>
+</Base>
+<script>
+  import { iniciarDashboard } from '../../scripts/admin';
+  import { quandoAdmin } from '../../lib/auth';
+  quandoAdmin(() => iniciarDashboard(document.getElementById('dash')!));
+</script>

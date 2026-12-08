@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base titulo="Entrar" descricao="Acesse sua conta para acompanhar o desempenho dos seus atletas." noindex>
+  <PageHead titulo="Entrar" lead="Acesse a conta de responsável, treinador ou administrador." />
+  <section class="sec">
+    <div class="wrap" style="max-width:560px">
+      <form class="bloco" id="form-login">
+        <div class="grade">
+          <label class="campo cheio">E-mail<input type="email" name="email" autocomplete="email" required /></label>
+          <label class="campo cheio">Senha<input type="password" name="senha" autocomplete="current-password" required /></label>
+        </div>
+        <div class="acoes"><button class="btn" type="submit">Entrar</button><button class="btn btn-claro" type="button" id="esqueci">Esqueci minha senha</button></div>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p>Ainda não tem conta? <a class="link-forte" href="/cadastro/">Cadastre-se</a></p>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  import { iniciarLogin } from '../scripts/acesso';
+  iniciarLogin();
+</script>

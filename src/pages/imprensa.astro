@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../config';
+---
+<Base titulo="Imprensa e conteúdo" descricao="Kit de imprensa, notícias, menções e conteúdos da Meninos da Vila Academy, Santos FC." tipo="CollectionPage" breadcrumb="Imprensa e conteúdo">
+  <PageHead titulo="Imprensa e conteúdo" lead="Informações para jornalistas e criadores de conteúdo, notícias e publicações." />
+  <section class="sec">
+    <div class="wrap dividido">
+      <div>
+        <h2>Notícias e menções</h2>
+        <div data-posts data-kind="imprensa"></div>
+        <h2 style="margin-top:40px">Conteúdo</h2>
+        <div data-posts data-kind="conteudo"></div>
+      </div>
+      <aside class="bloco">
+        <h2>Kit de imprensa</h2>
+        <p>{site.descricao}</p>
+        <dl class="ficha"><dt>Contato</dt><dd><a href={`mailto:${site.contato.email}`}>{site.contato.email}</a></dd><dt>WhatsApp</dt><dd>{site.contato.whatsappLabel}</dd><dt>Cidade</dt><dd>{site.contato.cidade}</dd></dl>
+        <p class="pequeno">Fotos em alta resolução e entrevistas sob solicitação, com autorização dos responsáveis.</p>
+        <a class="btn" href="/contato/">Falar com a assessoria</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+<script>
+  import { iniciarPosts } from '../scripts/posts';
+  document.querySelectorAll<HTMLElement>('[data-posts]').forEach(iniciarPosts);
+</script>

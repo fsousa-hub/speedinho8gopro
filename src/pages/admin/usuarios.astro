@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import AdminGate from '../../components/AdminGate.astro';
+---
+<Base titulo="Admin: usuários" admin>
+  <PageHead titulo="Usuários" lead="Defina quem é responsável, treinador ou administrador." />
+  <AdminGate>
+    <section class="sec">
+      <div class="wrap">
+        <div class="bloco" id="usuarios">
+          <div class="agenda-filtros"><label class="campo-inline">Buscar<input type="search" data-busca placeholder="Nome ou e-mail" /></label></div>
+          <p class="status" role="status" aria-live="polite"></p>
+          <div class="tabela-wrap"><table><thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Desde</th><th scope="col">Papel</th></tr></thead><tbody></tbody></table></div>
+          <p class="pequeno">Para vincular uma conta a um atleta, abra Atletas, clique em Editar e use "Vincular conta". Treinadores também podem gerenciar a agenda.</p>
+        </div>
+      </div>
+    </section>
+  </AdminGate>
+</Base>
+<script>
+  import { iniciarUsuarios } from '../../scripts/admin';
+  import { quandoAdmin } from '../../lib/auth';
+  quandoAdmin(() => iniciarUsuarios(document.getElementById('usuarios')!));
+</script>

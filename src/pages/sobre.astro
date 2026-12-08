@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../config';
+const d = site.destaque;
+---
+<Base titulo="Sobre" descricao={`Conheça a ${site.nome}, o atleta em destaque e como funciona o acompanhamento de desempenho.`} tipo="AboutPage" breadcrumb="Sobre">
+  <PageHead titulo="Sobre" lead={`${site.nome}, ${site.clube}: formação esportiva com acompanhamento transparente.`} />
+  <section class="sec">
+    <div class="wrap perfil-pub">
+      <img src={d.foto} alt={`Foto de ${d.nome}`} width="300" height="400" />
+      <div>
+        <h2>{d.nome}</h2>
+        <dl class="ficha"><dt>Categoria</dt><dd>{d.categoria}</dd><dt>Posição</dt><dd>{d.posicao}</dd><dt>Clube</dt><dd>{site.nome}, {site.clube}</dd></dl>
+        <p>{d.bio}</p>
+        <p><a class="btn" href="/convites/">Enviar convite</a> <a class="btn btn-claro" href="/patrocinio/">Apoiar</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="sec cinza">
+    <div class="wrap dividido">
+      <div>
+        <h2>Como funciona a plataforma</h2>
+        <ol class="passos">
+          <li><div><strong>Cadastre o atleta.</strong> Cada atleta tem perfil próprio, com categoria (Sub-7 a Sub-20), posição, foto e descrição.</div></li>
+          <li><div><strong>Registre jogos, treinos e avaliações físicas.</strong> Responsáveis e treinadores vinculados ao atleta fazem os registros.</div></li>
+          <li><div><strong>Acompanhe a evolução.</strong> O relatório completo reúne os gráficos e pode ser impresso.</div></li>
+        </ol>
+      </div>
+      <div class="bloco">
+        <h3>Privacidade em primeiro lugar</h3>
+        <p>Os dados de desempenho de cada atleta são privados e visíveis apenas para as contas vinculadas a ele. O perfil público é opcional e mostra somente foto, nome, categoria, posição e descrição.</p>
+      </div>
+    </div>
+  </section>
+</Base>

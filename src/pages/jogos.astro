@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SeletorAtleta from '../components/SeletorAtleta.astro';
+import CrudPanel from '../components/CrudPanel.astro';
+import Agenda from '../components/Agenda.astro';
+---
+<Base titulo="Jogos" descricao="Registre e acompanhe os jogos de cada atleta: notas, gols, assistências e resultados." breadcrumb="Jogos">
+  <PageHead titulo="Jogos" lead="Notas, gols, assistências e resultados de cada partida do atleta selecionado." />
+  <section class="sec">
+    <div class="wrap">
+      <SeletorAtleta />
+      <CrudPanel chave="jogos" login />
+    </div>
+  </section>
+  <section class="sec cinza">
+    <div class="wrap">
+      <h2>Próximos jogos</h2>
+      <Agenda kinds="jogo" limit="6" categorias />
+    </div>
+  </section>
+</Base>

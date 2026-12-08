@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base titulo="Atletas" descricao="Conheça os atletas das categorias de base da Meninos da Vila Academy, Santos FC: Sub-7 a Sub-20." breadcrumb="Atletas">
+  <PageHead titulo="Atletas" lead="Perfis públicos dos atletas da academia, por categoria." />
+  <section class="sec">
+    <div class="wrap">
+      <div class="agenda-filtros">
+        <label class="campo-inline">Categoria<select data-cat-vitrine data-fonte="categorias" data-vazio="Todas"></select></label>
+        <a class="btn" href="/meus-atletas/">Cadastrar meu atleta</a>
+      </div>
+      <div class="vitrine" data-vitrine></div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { iniciarVitrine } from '../scripts/atletas-publico';
+  document.querySelectorAll<HTMLElement>('[data-vitrine]').forEach(iniciarVitrine);
+</script>

@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import AdminGate from '../../components/AdminGate.astro';
+import AtletasPainel from '../../components/AtletasPainel.astro';
+---
+<Base titulo="Admin: atletas" admin>
+  <PageHead titulo="Atletas" lead="Todos os atletas da plataforma, por categoria." />
+  <AdminGate><section class="sec"><div class="wrap"><AtletasPainel modo="admin" /></div></section></AdminGate>
+</Base>

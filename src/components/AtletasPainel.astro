@@ -1,0 +1,64 @@
+---
+interface Props { modo: 'meu' | 'admin'; }
+const { modo } = Astro.props;
+const admin = modo === 'admin';
+---
+<div data-atletas data-modo={modo}>
+  <form class="bloco" id="form-atleta">
+    <h2>Dados do atleta</h2>
+    <div class="form-atleta">
+      <div class="foto-box">
+        <img data-foto-prev src="/atleta.svg" alt="Prévia da foto do atleta" width="120" height="160" />
+        <label class="btn btn-mini btn-claro">Escolher foto<input type="file" name="foto" accept="image/*" hidden /></label>
+      </div>
+      <div class="grade">
+        <label class="campo cheio">Nome completo <span class="obrig" aria-hidden="true">*</span><input type="text" name="name" required /></label>
+        <label class="campo">Data de nascimento<input type="date" name="birth_date" /></label>
+        <label class="campo">Categoria <span class="obrig" aria-hidden="true">*</span>
+          <select name="category" required data-fonte="categorias"></select>
+        </label>
+        <label class="campo">Posição<input type="text" name="position" placeholder="Ex.: meia, atacante" /></label>
+        <label class="campo cheio">Descrição básica<textarea name="bio" rows="3" placeholder="Quem é o atleta, características, objetivos."></textarea></label>
+        <label class="campo-check cheio"><input type="checkbox" name="is_public" /> Exibir perfil público (foto, nome, categoria, posição e descrição). Jogos, treinos e avaliações continuam privados. Marque apenas com autorização do responsável.</label>
+      </div>
+    </div>
+    <div class="acoes">
+      <button class="btn" type="submit">Cadastrar atleta</button>
+      <button class="btn btn-claro" type="button" data-cancelar hidden>Cancelar edição</button>
+    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+
+  {admin && (
+    <section class="bloco" data-vinculos hidden>
+      <h2>Responsáveis e treinadores vinculados</h2>
+      <ul class="lista-vinc"></ul>
+      <form class="linha-form">
+        <label class="campo">E-mail da conta<input type="email" name="email" required /></label>
+        <label class="campo">Vínculo<select name="relation"><option value="responsavel">Responsável</option><option value="treinador">Treinador</option></select></label>
+        <button class="btn" type="submit">Vincular conta</button>
+      </form>
+      <p class="status" role="status" aria-live="polite"></p>
+    </section>
+  )}
+
+  <section class="bloco">
+    <h2>{admin ? 'Todos os atletas' : 'Meus atletas'}</h2>
+    {admin && (
+      <div class="agenda-filtros">
+        <label class="campo-inline">Buscar<input type="search" data-busca placeholder="Nome do atleta" /></label>
+        <label class="campo-inline">Categoria<select data-filtro-cat data-fonte="categorias" data-vazio="Todas"></select></label>
+      </div>
+    )}
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th scope="col">Foto</th><th scope="col">Nome</th><th scope="col">Categoria</th><th scope="col">Posição</th><th scope="col">Público</th><th scope="col">Ações</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script>
+  import { iniciarAtletas } from '../scripts/atletas';
+  document.querySelectorAll<HTMLElement>('[data-atletas]').forEach(iniciarAtletas);
+</script>

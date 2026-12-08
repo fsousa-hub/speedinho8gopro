@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Agenda from '../components/Agenda.astro';
+import { site } from '../config';
+const d = site.destaque;
+---
+<Base titulo={site.nome} descricao={site.descricao}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-esq">
+        <h1>{site.nome}</h1>
+        <p class="hero-sub">{site.sistema} das categorias de base do {site.clube}: jogos, treinos, evolução física e relatórios de cada atleta.</p>
+        <div class="atleta-mini">
+          <img src={d.foto} alt={`Foto de ${d.nome}`} width="150" height="200" />
+          <div>
+            <strong>{d.nome}</strong>
+            <span>{d.categoria}, {d.posicao}</span>
+            <a class="btn btn-claro" href="/sobre/">Conheça o atleta</a>
+          </div>
+        </div>
+      </div>
+      <aside class="painel" aria-labelledby="prox">
+        <h2 id="prox">Próximos compromissos</h2>
+        <Agenda compacto limit="4" />
+        <a class="link-forte" href="#calendario">Ver calendário completo</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="calendario">
+    <div class="wrap">
+      <h2>Calendário de eventos, jogos, treinos e participações especiais</h2>
+      <p>Toda a agenda da academia em um só lugar. Filtre por tipo ou por categoria.</p>
+      <Agenda filtros categorias schema limit="30" />
+    </div>
+  </section>
+
+  <section class="sec cinza">
+    <div class="wrap">
+      <h2>Acompanhamento de cada atleta</h2>
+      <div class="blocos">
+        <a class="bloco" href="/jogos/" style="text-decoration:none"><h3>Jogos</h3><p>Notas, gols, assistências e resultados de cada partida.</p></a>
+        <a class="bloco" href="/treinos/" style="text-decoration:none"><h3>Treinos</h3><p>Presença, foco e desempenho em cada treino.</p></a>
+        <a class="bloco" href="/acompanhamento-fisico/" style="text-decoration:none"><h3>Acompanhamento físico</h3><p>Velocidade, resistência, agilidade, força e flexibilidade.</p></a>
+        <a class="bloco" href="/relatorio/" style="text-decoration:none"><h3>Relatório completo</h3><p>Gráficos de evolução prontos para imprimir ou compartilhar.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Atletas da academia</h2>
+      <div class="vitrine" data-vitrine data-limit="6"></div>
+      <p style="margin-top:20px"><a class="btn btn-claro" href="/atletas/">Ver todos os atletas</a></p>
+    </div>
+  </section>
+
+  <section class="cta-faixa">
+    <div class="wrap">
+      <h2>Apoie o futuro do futebol de base</h2>
+      <p>Empresas e famílias podem patrocinar um atleta, financiar equipamentos ou convidar para jogos e treinos.</p>
+      <a class="btn btn-claro" href="/patrocinio/">Patrocínio e apoio</a> <a class="btn btn-claro" href="/convites/">Enviar convite</a>
+    </div>
+  </section>
+</Base>
+<script>
+  import { iniciarVitrine } from '../scripts/atletas-publico';
+  document.querySelectorAll<HTMLElement>('[data-vitrine]').forEach(iniciarVitrine);
+</script>

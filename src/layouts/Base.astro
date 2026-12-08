@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import { site, nav, adminNav } from '../config';
+
+interface Props {
+  titulo: string;
+  descricao?: string;
+  imagem?: string;
+  noindex?: boolean;
+  tipo?: string;
+  breadcrumb?: string;
+  admin?: boolean;
+  canonicalPath?: string;
+  schemaExtra?: Record<string, unknown>[];
+}
+const { titulo, descricao = site.descricao, imagem = site.og, noindex = false, tipo = 'WebPage', breadcrumb, admin = false, canonicalPath, schemaExtra = [] } = Astro.props;
+
+const base = Astro.site ?? new URL('https://seu-dominio.com.br');
+const url = new URL(canonicalPath ?? Astro.url.pathname, base).href;
+const home = new URL('/', base).href;
+const img = new URL(imagem, base).href;
+const fullTitle = titulo === site.nome ? `${site.nome} | ${site.sistema}` : `${titulo} | ${site.nome}`;
+const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ativo = (href: string) => (href.replace(/\/$/, '') || '/') === atual;
+
+const grafo = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SportsOrganization', '@id': home + '#org', name: site.nome, sport: 'Futebol', url: home,
+      logo: new URL('/favicon.svg', base).href, email: site.contato.email, sameAs: [site.contato.instagram],
+      areaServed: site.contato.cidade, parentOrganization: { '@type': 'SportsOrganization', name: site.clube },
+    },
+    { '@type': 'WebSite', '@id': home + '#site', url: home, name: `${site.nome}: ${site.sistema}`, inLanguage: 'pt-BR', publisher: { '@id': home + '#org' } },
+    {
+      '@type': 'Person', '@id': home + '#destaque', name: site.destaque.nome, jobTitle: `Atleta de futebol, ${site.destaque.categoria}`,
+      image: new URL(site.destaque.foto, base).href, description: site.destaque.bio, memberOf: { '@id': home + '#org' },
+    },
+    { '@type': tipo, '@id': url + '#pagina', url, name: fullTitle, description: descricao, inLanguage: 'pt-BR', isPartOf: { '@id': home + '#site' }, primaryImageOfPage: { '@type': 'ImageObject', url: img }, ...(schemaExtra.length ? { mainEntity: { '@id': schemaExtra[0]['@id'] } } : {}) },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: home },
+        ...(breadcrumb ? [{ '@type': 'ListItem', position: 2, name: breadcrumb, item: url }] : []),
+      ],
+    },
+    ...schemaExtra,
+  ],
+};
+const ld = JSON.stringify(grafo).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content={noindex || admin ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={img} />
+    <meta property="og:image:alt" content={`${site.nome}, ${site.clube}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={img} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" is:inline set:html={ld} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo">
+      <div class="wrap topo-in">
+        <a class="marca" href="/" aria-label={`${site.nome}, página inicial`}>
+          <span class="marca-nome">Meninos da Vila</span>
+          <span class="marca-sub">Academy, {site.clube}</span>
+        </a>
+        <div id="auth-area" class="auth"></div>
+      </div>
+      <nav class="menu" aria-label="Principal">
+        <div class="wrap">
+          <ul>
+            {nav.map((i) => <li><a href={i.href} aria-current={ativo(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+          </ul>
+        </div>
+      </nav>
+    </header>
+    {admin && (
+      <nav class="menu menu-admin" aria-label="Painel administrativo">
+        <div class="wrap">
+          <ul>
+            {adminNav.map((i) => <li><a href={i.href} aria-current={ativo(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+          </ul>
+        </div>
+      </nav>
+    )}
+
+    <main id="conteudo"><slot /></main>
+
+    <footer class="rodape">
+      <div class="wrap rodape-grid">
+        <div>
+          <strong class="rodape-marca">{site.nome}</strong>
+          <p>{site.sistema} para a base do {site.clube}.</p>
+          <p class="pequeno">Dados de atletas menores de idade são tratados com consentimento do responsável. O desempenho de cada atleta só é visível para os responsáveis e treinadores vinculados.</p>
+        </div>
+        <div>
+          <strong>Navegação</strong>
+          <ul>{nav.slice(0, 6).map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <strong>Parcerias</strong>
+          <ul>{nav.slice(6).map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <strong>Contato</strong>
+          <ul>
+            <li><a href={`mailto:${site.contato.email}`}>{site.contato.email}</a></li>
+            <li><a href={`https://wa.me/${site.contato.whatsapp}`} rel="noopener">WhatsApp {site.contato.whatsappLabel}</a></li>
+            <li><a href={site.contato.instagram} rel="noopener" target="_blank">Instagram</a></li>
+            <li>{site.contato.cidade}</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import { iniciarSessao } from '../lib/auth';
+      iniciarSessao();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<div class="only-in seletor-atleta" data-seletor aria-live="polite"></div>
+<script>
+  import { sessao } from '../lib/auth';
+  import { meusAtletas, atletaAtivo, definirAtleta } from '../lib/atleta';
+  import { esc } from '../lib/util';
+
+  async function montar() {
+    const el = document.querySelector<HTMLElement>('[data-seletor]');
+    if (!el || !(await sessao())) return;
+    const lista = await meusAtletas();
+    if (!lista.length) {
+      el.innerHTML = '<p>Você ainda não tem atletas cadastrados. <a class="link-forte" href="/meus-atletas/">Cadastrar atleta</a></p>';
+      return;
+    }
+    const ativo = await atletaAtivo();
+    el.innerHTML = `<label class="campo-inline">Atleta acompanhado<select>${lista.map((a) => `<option value="${a.id}" ${a.id === ativo?.id ? 'selected' : ''}>${esc(a.name)} (${esc(a.category)})</option>`).join('')}</select></label><a class="link-forte" href="/meus-atletas/">Gerenciar atletas</a>`;
+    el.querySelector('select')!.addEventListener('change', (e) => definirAtleta((e.target as HTMLSelectElement).value));
+  }
+  window.addEventListener('sessao-pronta', montar);
+  montar();
+</script>

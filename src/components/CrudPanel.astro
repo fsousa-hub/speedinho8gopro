@@ -1,0 +1,59 @@
+---
+import { tabelas, type Campo } from '../data/tabelas';
+interface Props { chave: string; login?: boolean; }
+const { chave, login = false } = Astro.props;
+const t = tabelas[chave];
+const rotulo = (n: string) => t.campos.find((c: Campo) => c.n === n)?.l.replace(/ \(.*\)/, '') ?? n;
+---
+{login && (
+  <section class="bloco only-out">
+    <h2>Entre para acompanhar</h2>
+    <p>Os registros de cada atleta são privados. Entre ou crie sua conta para continuar.</p>
+    <p><a class="btn" href={`/login/?next=${Astro.url.pathname}`}>Entrar</a> <a class="btn btn-claro" href="/cadastro/">Criar conta</a></p>
+  </section>
+)}
+<div class:list={[login && 'only-in']} data-crud data-config={JSON.stringify(t)}>
+  <form class="bloco">
+    <h2>{t.titulo}</h2>
+    <div class="grade">
+      {t.campos.map((c: Campo) => (
+        c.t === 'checkbox' ? (
+          <label class="campo-check cheio"><input type="checkbox" name={c.n} checked /> {c.l}</label>
+        ) : (
+          <label class:list={['campo', c.t === 'textarea' && 'cheio']}>
+            {c.l}{c.req && <span class="obrig" aria-hidden="true"> *</span>}
+            {c.t === 'select' ? (
+              <select name={c.n} required={c.req} data-fonte={c.fonte} data-vazio={c.vazio}>
+                {!c.fonte && <option value="">Selecione</option>}
+                {(c.o ?? []).map((o) => Array.isArray(o) ? <option value={o[0]}>{o[1]}</option> : <option>{o}</option>)}
+              </select>
+            ) : c.t === 'textarea' ? (
+              <textarea name={c.n} rows="3"></textarea>
+            ) : (
+              <input type={c.t === 'datetime' ? 'datetime-local' : c.t} name={c.n} required={c.req} min={c.min} max={c.max} step={c.step} value={c.def} />
+            )}
+          </label>
+        )
+      ))}
+    </div>
+    <div class="acoes">
+      <button class="btn" type="submit">Salvar {t.singular}</button>
+      <button class="btn btn-claro" type="button" data-cancelar hidden>Cancelar edição</button>
+    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+  <section class="bloco">
+    <h2>{t.lista}</h2>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr>{t.colunas.map((n: string) => <th scope="col">{rotulo(n)}</th>)}<th scope="col">Ações</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="resumo" data-resumo></p>
+  </section>
+</div>
+<script>
+  import { iniciarCrud } from '../scripts/crud';
+  document.querySelectorAll<HTMLElement>('[data-crud]').forEach(iniciarCrud);
+</script>

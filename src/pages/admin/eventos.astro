@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import AdminGate from '../../components/AdminGate.astro';
+import CrudPanel from '../../components/CrudPanel.astro';
+---
+<Base titulo="Admin: Agenda" admin>
+  <PageHead titulo="Agenda" lead="Jogos, treinos, eventos e participações especiais exibidos no calendário público." />
+  <AdminGate><section class="sec"><div class="wrap"><CrudPanel chave="eventos" /></div></section></AdminGate>
+</Base>
